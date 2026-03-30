@@ -1,0 +1,107 @@
+/* ── Industrial Neon Dark ── */
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111113;
+  --bg-card: #141416;
+  --bg-input: #1a1a1e;
+  --border: #2a2a2e;
+  --border-glow: #39FF1440;
+  --text-primary: #e8e8e8;
+  --text-secondary: #8a8a8e;
+  --text-muted: #555558;
+  --neon-green: #39FF14;
+  --neon-green-dim: #39FF1480;
+  --neon-cyan: #00F0FF;
+  --neon-red: #FF3131;
+  --neon-amber: #FFAE00;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 6px;
+  --radius-lg: 12px;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-display);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Selection ── */
+::selection {
+  background: var(--neon-green);
+  color: var(--bg-primary);
+}
+
+/* ── Focus ── */
+:focus-visible {
+  outline: 2px solid var(--neon-green);
+  outline-offset: 2px;
+}
+
+/* ── Utility glow ── */
+.neon-glow {
+  box-shadow:
+    0 0 6px var(--neon-green-dim),
+    0 0 20px #39FF1420,
+    inset 0 1px 0 #ffffff08;
+}
+
+.neon-text {
+  color: var(--neon-green);
+  text-shadow: 0 0 8px var(--neon-green-dim);
+}
+
+/* ── Button base ── */
+button {
+  font-family: var(--font-display);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+}
+
+input, textarea {
+  font-family: var(--font-mono);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--neon-green);
+  box-shadow: 0 0 0 3px #39FF1415;
+}
